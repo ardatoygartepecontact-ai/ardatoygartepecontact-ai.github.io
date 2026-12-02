@@ -154,5 +154,8 @@ const originals=[];const walker=document.createTreeWalker(document.body,NodeFilt
 <script>
 (function(){const b=document.getElementById('guide-btn'),p=document.getElementById('guide-panel'),bd=document.getElementById('guide-backdrop'),x=document.getElementById('guide-close');function open(){p.hidden=false;bd.hidden=false;requestAnimationFrame(()=>{p.classList.add('show');bd.classList.add('show')});b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(()=>x.focus(),50)}function close(){p.classList.remove('show');bd.classList.remove('show');b.setAttribute('aria-expanded','false');document.body.style.overflow='';setTimeout(()=>{p.hidden=true;bd.hidden=true},320);b.focus()}b.addEventListener('click',open);x.addEventListener('click',close);bd.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});let y0=null;p.addEventListener('touchstart',e=>{if(p.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});p.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)close();y0=null});})();
 </script>
+<script>
+(function(){const q=new URLSearchParams(location.search).get('lang')||location.hash.slice(1);const l=(q||'').toLowerCase();if(!l||l==='tr')return;const b=document.querySelector('#lang-menu button[data-lang="'+l+'"]');if(b){b.click();document.getElementById('lang-trigger').blur()}})();
+</script>
 </body>
 </html>
